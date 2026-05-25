@@ -24,7 +24,7 @@ The repository includes [YAML configurations](config/) for the experiments descr
 mkdir test1
 ```
 
-The paper Run the experiment with the given configuration:
+Run the experiment with the given configuration:
 
 ```
 python run_experiment.py --storage=. \
