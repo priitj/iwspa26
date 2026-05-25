@@ -1,0 +1,14 @@
+h5py==3.15.1
+jupyter==1.1.1
+matplotlib==3.10.8
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.15.3
+seaborn==0.13.2
+torch==2.9.1
+wfdb==4.3.0
+opacus
+timm
+pyyaml
+sulp @ git+https://github.com/priitj/sulp.git
