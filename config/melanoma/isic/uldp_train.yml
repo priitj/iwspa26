@@ -1,0 +1,30 @@
+dataset:
+  train_split:
+    data_files: data/processed_data/isic2020
+    data_split: data/split_csvs/isic2020/training.csv
+  val_split:
+    data_files: data/processed_data/isic2017
+    data_split: data/split_csvs/isic2017/validation.csv
+  test_split:
+    data_files: data/processed_data/isic2017
+    data_split: data/split_csvs/isic2017/test.csv
+  dataloader: image
+  labels:
+    - melanoma
+model:
+  arch: nfnet
+  version: eca
+train:
+  priv_mode: user
+  batch_size: 32
+  steps: 960
+  optimizer: adam
+  lr: 0.003
+privacy:
+  group_by: patient_id
+  q: 0.031
+  epsilon: 10
+  delta: 0.0000001
+  max_grad_norm: 10.0
+eval:
+  batch_size: 128

@@ -1,0 +1,39 @@
+dataset:
+  train_split:
+    data_files: data/processed_data/ptbxl
+    data_split: data/split_csvs/ptbxl/training.csv
+  val_split:
+    data_files: data/processed_data/ptbxl
+    data_split: data/split_csvs/ptbxl/validation.csv
+  test_split:
+    data_files: data/processed_data/ptbxl
+    data_split: data/split_csvs/ptbxl/test.csv
+  dataloader: ecg
+  labels:
+    - 1dAVb
+    - RBBB
+    - LBBB
+    - SB
+    - AF
+    - ST 
+model:
+  arch: seresnet
+  version: v4
+  in_channels: 12
+  out_channels: 6
+train:
+  priv_mode: group
+  batch_size: 512
+  epochs: 100
+  optimizer: sgd
+  lr: 0.1
+privacy:
+  group_k: 3
+  group_by: patient_id
+  virt_batch_size: 1024
+  epsilon: 10
+  delta: 0.0000001
+  sigma: 4.374
+  max_grad_norm: 10.0
+eval:
+  batch_size: 256
